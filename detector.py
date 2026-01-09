@@ -6,12 +6,11 @@ from tensorflow.keras.models import load_model
 import gdown
 import os
 
-# URL de tu modelo en Google Drive
-# Reemplaza <FILE_ID> con el ID real de tu archivo .h5 en Drive
+# URL del model a Google Drive
 MODEL_URL = "https://drive.google.com/uc?id=1DgwL8lcpei2P4O7Ztvy8iLbKvQ80oZey"
 MODEL_PATH = "skin_cancer_cnn.h5"
 
-# Función para cargar el modelo
+# Funció per a cargar el modelo
 @st.cache_resource
 def load_cnn_model():
     # Descargar el modelo si no existe localmente
@@ -19,10 +18,10 @@ def load_cnn_model():
         gdown.download(MODEL_URL, MODEL_PATH, quiet=False)
     return load_model(MODEL_PATH)
 
-# Cargar el modelo
+# Carregar el modelo
 model = load_cnn_model()
 
-# Función de predicción
+# Funció de predicció
 def predict_skin_cancer(uploaded_file, model):
     img = Image.open(uploaded_file).convert("RGB")
     img = img.resize((224, 224))
@@ -35,7 +34,7 @@ def predict_skin_cancer(uploaded_file, model):
 
     return class_label, img
 
-# Interfaz de usuario
+# Interficie
 st.title("Detector de Melanoma")
 
 st.markdown("""
@@ -57,4 +56,5 @@ st.markdown("""
 ### Informació sobre el model
 Aquest model utilitza xarxes neuronals convolucionals entrenades amb imatges mèdiques.
 No es garanteix una bona precisió amb fotografies fetes amb mòbil.
+
 """)
